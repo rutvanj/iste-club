@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+
+<div class="box">
+    <h1>Event Registration</h1>
+
+    <form id="regForm">
+        <h2 id="eventTitle"></h2>
+
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required minlength="2">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p><a href="main.html">← Back to ISTE ADIT homepage</a></p>
+</div>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let eventName = params.get("event") || "ISTE Event";
+
+if (!params.get("event")) {
+    document.getElementById("eventTitle").innerText = "Register for upcoming event";
+    alert('Event not selected. Showing generic registration form.');
+} else {
+    document.getElementById("eventTitle").innerText = "Register for " + eventName;
+}
+
+function saveRegistration(name, email, eventName) {
+    let registrations = JSON.parse(localStorage.getItem("iste_registrations") || "[]");
+    registrations.push({ name, email, event: eventName, date: new Date().toISOString() });
+    localStorage.setItem("iste_registrations", JSON.stringify(registrations));
+}
+
+document.getElementById("regForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+
+    if (!name || !email) {
+        alert("All fields are required!");
+        return;
+    }
+
+    saveRegistration(name, email, eventName);
+
+    alert("Registration successful! Certificate is ready.");
+    window.location.href = "certificate.html?name=" + encodeURIComponent(name) + "&event=" + encodeURIComponent(eventName);
+});
+</script>
+
+</body>
+</html>

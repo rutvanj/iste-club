@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTE ADIT Student Chapter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="cvmu.png" alt="CVMU Logo">
+        <img src="iste.png" alt="ISTE Logo">
+        <img src="adit.png" alt="ADIT Logo">
+    </div>
+
+    <h1>ISTE ADIT Student Chapter</h1>
+    <button onclick="welcomeUser()">Enter</button>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#events">Events</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="home" class="hero">
+    <h2>Welcome to ISTE ADIT</h2>
+    <p>Empowering students through innovation and technology</p>
+</section>
+
+<section id="about">
+    <h2>About</h2>
+    <p>
+        ISTE ADIT Student Chapter promotes technical growth through
+        workshops, ideathons, and innovation-driven activities.
+    </p>
+</section>
+
+<section id="events">
+    <h2>Events</h2>
+
+    <div class="card">
+        <h3>Ideathon</h3>
+        <p>Brainstorm innovative ideas.</p>
+        <button onclick="goToForm('Ideathon')">Register</button>
+    </div>
+
+    <div class="card">
+        <h3>Workshop</h3>
+        <p>Learn web development basics.</p>
+        <button onclick="goToForm('Workshop')">Register</button>
+    </div>
+</section>
+
+<section id="team">
+    <h2>Team</h2>
+    <div class="card">
+        <h3>Rutva Jakhiya</h3>
+        <p>Coordinator</p>
+        
+    </div>
+    <div class="card">
+        <h3>Ushna Khan</h3>
+        <p>Coordinator</p>
+        
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: iste@adit.ac.in</p>
+    <button onclick="contactPrompt()">Send Message</button>
+</section>
+
+<footer>
+    <p>© 2026 ISTE ADIT Student Chapter. All rights reserved.</p>
+    <p>Developed by Rutva Jakhiya & Ushna Khan for BWD Semester 2 practical.</p>
+</footer>
+
+<button id="backToTop" onclick="scrollToTop()" title="Back to top">⬆</button>
+
+<script src="script.js"></script>
+</body>
+</html>

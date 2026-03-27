@@ -1,0 +1,194 @@
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Body */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f2ff; /* light blue */
+    color: #0a1f44;
+    text-align: center; /* center all text */
+}
+
+/* Center pages */
+.center {
+    padding-top: 100px;
+}
+
+/* Box (intro + form) */
+.box {
+    background: #ffffff;
+    padding: 25px;
+    display: inline-block;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+header {
+    background: #ffffff;
+    padding: 20px;
+}
+
+/* Logos */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo-container img {
+    height: 60px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animation */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background: #1e90ff; /* blue */
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e6f2ff;
+}
+
+/* Sections */
+section {
+    padding: 40px;
+}
+
+/* Hero */
+.hero {
+    background: #cce6ff;
+    padding: 60px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 20px;
+    margin: 10px;
+    display: inline-block;
+    border-radius: 10px;
+    width: 250px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* Buttons */
+button {
+    background: #1e90ff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #0073e6;
+}
+
+/* Inputs */
+input {
+    display: block;
+    margin: 10px auto;
+    padding: 8px;
+    width: 80%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Footer */
+footer {
+    background: #1e90ff;
+    color: white;
+    padding: 15px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .logo-container {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 80%;
+    }
+}
+
+/* Footer */
+footer {
+    background: #1e90ff;
+    color: white;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+/* Back to top button */
+#backToTop {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1e90ff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    display: none;
+    z-index: 1000;
+}
+
+#backToTop:hover {
+    background: #0073e6;
+}
+
+label {
+    display: block;
+    text-align: left;
+    max-width: 80%;
+    margin: 10px auto 0;
+    font-weight: bold;
+}
+
+a {
+    color: #1e90ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

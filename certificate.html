@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate</title>
+</head>
+<body style="text-align:center; background:#eef3ff;">
+
+<h1>Certificate</h1>
+
+<canvas id="certCanvas" width="900" height="500"></canvas>
+
+<br>
+<button onclick="downloadCert()">Download</button>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let name = params.get("name") || "Participant";
+let event = params.get("event") || "ISTE Event";
+
+let c = document.getElementById("certCanvas");
+let ctx = c.getContext("2d");
+
+// Background
+ctx.fillStyle = "#fff";
+ctx.fillRect(0,0,900,500);
+
+// Border
+ctx.strokeStyle = "#1e3c72";
+ctx.lineWidth = 4;
+ctx.strokeRect(20,20,860,460);
+
+// Title
+ctx.font = "bold 30px Arial";
+ctx.fillStyle = "#1e3c72";
+ctx.fillText("Certificate of Participation", 240,100);
+
+// Name
+ctx.font = "bold 28px Arial";
+ctx.fillStyle = "#333";
+ctx.fillText(name, 320,200);
+
+// Event
+ctx.font = "22px Arial";
+ctx.fillText("Participated in " + event, 280,250);
+
+// Footer
+ctx.font = "20px Arial";
+ctx.fillText("ISTE ADIT", 380,330);
+
+if (!params.get("name") || !params.get("event")) {
+    alert('Missing name or event data. Use the registration form to generate a valid certificate.');
+}
+
+// Download
+function downloadCert(){
+    let link = document.createElement("a");
+    link.download = "certificate.png";
+    link.href = c.toDataURL();
+    link.click();
+}
+</script>
+
+</body>
+</html>
